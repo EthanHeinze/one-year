@@ -20,7 +20,7 @@ header{background:var(--red);color:#fff;padding:28px 16px 30px;text-align:center
 header h1{font-size:clamp(32px,6vw,52px);line-height:1.05}
 header p{margin:8px 0 0;opacity:.9}
 </style>
-<header><h1>One year, in thirteen words</h1><p>A crossword for Nicole</p></header>
+<header><h1>One year, in fourteen words</h1><p>A crossword for Nicole</p></header>
 <style>
 main{max-width:1240px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:40px;align-items:start}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
@@ -75,8 +75,8 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-tem
 <div id="win" role="dialog" aria-modal="true"><div><h2>Happy one year</h2><p>I love you!</p><button id="close">Back to the puzzle</button></div></div>
 <script>
 {
-const P={"h": 18, "w": 13, "e": [[5, "A", 3, 1, "TERRONI", "Where was our first date?"], [4, "D", 2, 2, "MEGACOUCH", "What is our nightly bed making routine?"], [6, "A", 5, 1, "PAULINE", "What street is home on?"], [8, "A", 7, 1, "VOLLEYBALL", "What's our Sunday activity?"], [9, "D", 7, 6, "YUMMYKOREAN", "Most visited restaurant this year (2 words)"], [13, "A", 17, 0, "FIVEMINUTES", "How long do we need in the morning to snooze? (number is spelt out)"], [11, "A", 14, 6, "RITA", "Who's our exterminator?"], [10, "A", 12, 3, "WORKINGOUT", "What do we need to get back into?"], [3, "D", 0, 12, "DECEMBERTHIRTEENTH", "Best day of the year (number is spelt out)"], [12, "A", 15, 1, "GREECE", "Where are we going in March (I hope)?"], [1, "A", 0, 0, "SWORDANDBOARD", "Most visited shop this year"], [7, "D", 6, 8, "JAPAN", "The time we spent the longest apart"], [2, "D", 0, 10, "AVATARTLA", "First show we watched together (first word spelled out, the rest abbreviated)"]]};
-const W=P.w,H=P.h,KEY='xw-nicole-1yr-v3';
+const P={"h": 18, "w": 13, "e": [[9, "A", 9, 4, "MEGACOUCH", "What is our nightly bed making routine?"], [7, "D", 3, 5, "PAULINE", "What street is home on?"], [5, "D", 2, 10, "FIVEMINUTES", "How long do we need in the morning to snooze? (number is spelt out)"], [4, "D", 2, 7, "VOLLEYBALL", "What's our Sunday activity?"], [11, "A", 11, 0, "AVATARTLA", "First show we watched together (first word spelled out, the rest abbreviated)"], [3, "D", 2, 0, "YUMMYKOREAN", "Most visited restaurant this year (2 words)"], [8, "A", 4, 2, "RITA", "Who's our exterminator?"], [6, "D", 3, 2, "GREECE", "Where are we going in March (I hope)?"], [2, "D", 0, 12, "DECEMBERTHIRTEENTH", "Best day of the year (number is spelt out)"], [10, "D", 10, 2, "JAPAN", "The time we spent the longest apart"], [12, "D", 11, 6, "TERRONI", "Where was our first date?"], [1, "A", 0, 0, "SWORDANDBOARD", "Most visited shop this year"], [14, "A", 16, 1, "WORKINGOUT", "What do we need to get back into?"], [13, "A", 14, 0, "BENNY", "Our favourite doggy friend"]]};
+const W=P.w,H=P.h,KEY='xw-nicole-1yr-v4';
 const ans={},num={},words=P.e.map(([n,d,r,c,a,cl])=>({n,d,r,c,a,cl,cells:[...a].map((_,i)=>d=='A'?[r,c+i]:[r+i,c])}));
 for(const w of words){w.cells.forEach(([r,c],i)=>ans[r+','+c]=w.a[i]);num[w.r+','+w.c]=w.n}
 const g=document.getElementById('grid');g.style.setProperty('--n',W);g.style.width=`min(100%, ${W*40}px)`;
